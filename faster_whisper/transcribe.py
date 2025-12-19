@@ -528,10 +528,16 @@ class BatchedInferencePipeline:
                 / sampling_rate
             )
 
-            self.model.logger.info(
-                "VAD filter removed %s of audio",
-                format_timestamp(duration - duration_after_vad),
-            )
+            if clip_timestamps_provided:
+                self.model.logger.info(
+                    "Using provided clip_timestamps, transcribing %s of audio",
+                    format_timestamp(duration_after_vad),
+                )
+            elif vad_filter:
+                self.model.logger.info(
+                    "VAD filter removed %s of audio",
+                    format_timestamp(duration - duration_after_vad),
+                )
 
             # Extract mel spectrogram features
             features = (
